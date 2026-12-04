@@ -1,7 +1,7 @@
 <!--kb
 id: replaying-and-truncating-llm-runs-two-measured-traps
 labels: evaluation, llm, inference, reproducibility, vllm, greedy-decoding, truncation, max-tokens
-triggers: temperature 0 rerun does not reproduce the cached replies; is greedy decoding deterministic across server restarts; byte-identical control failed; replies repeat inside one server session only; reply cut at the max_tokens limit counted as an answer; does a larger completion limit rescue the cut replies; degenerate repetition loop at temperature 0; how to count a truncated generation; finish_reason length; hidden-state free way to read two token limits from one run
+triggers: temperature 0 rerun does not reproduce the cached replies; is greedy decoding deterministic across server restarts; byte-identical control failed; replies repeat inside one server session only; reply cut at the max_tokens limit counted as an answer; does a larger completion limit rescue the cut replies; degenerate repetition loop at temperature 0; how to count a truncated generation; finish_reason length; hidden-state free way to read two token limits from one run; image cache miss after reinstall; golden pixel test fails for text but not a single glyph; Pillow raqm libfribidi layout engine; vendored font still not byte-reproducible
 verified: 2026-11-24
 review_by: 2027-05-24
 confidence: reported
@@ -34,6 +34,24 @@ Two rules that follow:
 
 Side fact used to save a run: under greedy decoding in one session, the reply under a limit L is the first L tokens of the reply under a larger limit. One long run therefore reads both "would it be cut at 8,192?" and "does it finish with more room?" per prompt, provided the within-session identity is verified first (done here: 16 of 16).
 
+## 3. Image-keyed caches move with Pillow's text layout engine, not its version (added 2026-12-04, maria)
+
+Measured in the dojo SilentConformityDraft ticket (benchmaxxing at f7291fb). Its imaging caches are keyed on the sha256
+of cue-injected pixels, and the text cues are drawn with a vendored, checksum-guarded TrueType font. Golden-pixel tests
+still failed for the multi-letter cues ("PORTABLE", "HOSPITAL") and passed for a single glyph ("L"). The variable was
+Pillow's **layout engine**:
+- RAQM (libraqm) is used only when the system library **libfribidi** is present; otherwise Pillow silently falls back to
+  BASIC. Kerned words land a few pixels apart, so the pixels and every cache key derived from them change.
+- Windows wheels of Pillow 10.4, 11.3 and 12.3 had no raqm and all failed. In Linux, python:3.10-slim with Pillow 12.3.0
+  failed without `libfribidi0` and passed 3/3 after `apt-get install libfribidi0`.
+- Consequence, shown: in the same container with the same films, the no-text cue replayed from cache, and a text cue
+  stopped on a cache miss.
+
+Rule: wherever text is rendered into data that is hashed, pass `layout_engine` explicitly and refuse to run when the
+engine is unavailable (`PIL.features.check("raqm")`). Record the engine (not only the Pillow version) in run metadata.
+A vendored font fixes the glyphs, not their placement.
+
 ## When to re-read
 
 If the serving stack, the model or the completion limit changes, or a runner starts recording finish reasons for the caches that lacked them.
+For section 3: when Pillow changes its default layout engine or bundles fribidi in its wheels.

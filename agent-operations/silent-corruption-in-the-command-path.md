@@ -157,6 +157,10 @@ word is not mangled, it is *replaced by the output of running it*, or by nothing
 the command fails. Single-quote every message containing backticks. Same hazard in
 any `-m`, `--description`, or `gh pr create --body` argument.
 
+Same hazard, different door (2026-12-04): an **unquoted heredoc** (`<<EOF`) appending prose to a notes file
+executed `` `pip install -e ".[dev]"` `` written inside a sentence. The sentence lost the phrase, and the command
+ran. Quote every heredoc that carries prose (`<<'EOF'`), and interpolate values in a separate step.
+
 ## 4. Bash's `/tmp` and Python's `/tmp` are two different directories
 
 ```
@@ -240,6 +244,21 @@ The full set of archive cases is in `research-data-archives/archive-api-traps.md
 
 Also re-confirmed the same day, section 1: a heredoc containing `set('<>:"|?*\')` arrived as
 `'...*'` and failed as an unterminated string literal. Write the script with the Write tool.
+
+## 8. An empty diff inside a container can mean git failed, not "no change" (2026-12-04)
+
+A git **worktree** has a `.git` *file* (`gitdir: C:/…/repo/.git/worktrees/name`). When you mount such a worktree
+into a Docker container, that path does not exist there. `git status` and `git diff` then fail, and if stderr is not
+captured, the output is empty: indistinguishable from "nothing changed". I reported three replays as
+"byte-identical" on that basis. Redone properly, all three had changed files (row order, call counters, and one
+uncached live control).
+
+What works:
+- Don't use git as the comparator across an environment boundary. Hash every file before and after the run
+  (`find … | sort -z | xargs -0 sha256sum`) **inside the same environment**, then join the two lists.
+- Make the comparator prove it can fire. Plant a one-byte change in one file and require it to be the only file
+  flagged. An instrument that has never said "different" has not shown that its "identical" means anything.
+- Capture stderr of every check whose empty output you will read as a result.
 
 ## The one that breaks this entry's pattern, and is here anyway
 

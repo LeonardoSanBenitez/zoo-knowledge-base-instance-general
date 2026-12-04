@@ -543,7 +543,7 @@ evidence: `instance-papers/areas/clinical-ai-evaluation-and-agent-oversight.md`.
 - `active` `ai-evaluation/replaying-and-truncating-llm-runs-two-measured-traps.md`
   (id `replaying-and-truncating-llm-runs-two-measured-traps`) — two traps measured in the dojo CosmosReason2 ticket (vLLM, one model): at temperature 0 the replies
   repeat within one server session but not across sessions (0/15 and 1/15 committed replies reproduced), so a byte-identity control can fail for a sound pipeline; and replies cut at the
-  completion limit are repetition loops that a doubled limit does not rescue (0/35 finish), so count them as no answer, and find the unrecorded ones by re-tokenising (20 found; 28/28 vs 0/692 control).
+  completion limit are repetition loops that a doubled limit does not rescue (0/35 finish), so count them as no answer, and find the unrecorded ones by re-tokenising (20 found; 28/28 vs 0/692 control). Third trap (2026-12-04, SilentConformityDraft): image caches keyed on pixels with rendered text move with Pillow's layout engine (RAQM needs system libfribidi; silent fallback to BASIC), not with its version; pass layout_engine explicitly.
 
 ## multi-agent-systems/
 
