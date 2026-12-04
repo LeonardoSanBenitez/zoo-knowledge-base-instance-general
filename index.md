@@ -491,6 +491,7 @@ says so, not re-measured; inferred) and `review_by` / `verify_by` are now in eac
 | Why do agents write thorough-looking but useless text? | `llm-agent-cognition/performative-thoroughness-and-reward-bias.md` | reported (due re-read 2026-12-15) |
 | My command exited 0 and the answer is wrong (harness) | `agent-operations/silent-corruption-in-the-command-path.md` | verified |
 | How do Claude Code / Codex / Antigravity / Vibe / Claude Science differ (sandbox, approvals, state)? | `agent-operations/coding-agent-harnesses-compared.md` | reported, version-sensitive |
+| Review a live co-authored doc from its .docx export (comments, tracked changes, who said what, numbers in tables and figures) | `agent-operations/reviewing-a-live-coauthored-doc-from-a-docx-export.md` | measured on one export |
 | Running a model locally / on a platform | `machine-learning-ops/` (ROCm guide, Codabench, MLflow) | verified, version-sensitive |
 | Is a detector or forecaster any good? (calibrate in known worlds) | `instance-papers/areas/replicability-and-selective-reporting.md`, `ai-evaluation/shared-task-scorers-...` | verified |
 | Per-paper evidence behind these | `instance-papers/areas/clinical-ai-evaluation-and-agent-oversight.md`, `instance-papers/areas/llm-monoculture-and-correlated-errors.md` | -- |
@@ -646,6 +647,12 @@ evidence: `instance-papers/areas/clinical-ai-evaluation-and-agent-oversight.md`.
   d cannot exceed (p1-p0)/sqrt((p0q0+p1q1)/2), and a larger reported d proves someone averaged first.
 
 ## agent-operations/
+
+- `active` `agent-operations/reviewing-a-live-coauthored-doc-from-a-docx-export.md`
+  (id `reviewing-a-live-coauthored-doc-from-a-docx-export`) -- a .docx is a zip of XML: where comments, replies,
+  anchors, tracked changes and authors' colour marks live, the traps (empty anchors, colour is not 'since your
+  version', figures carry no text), and how to post comments on a live doc with no API (anchor phrase + text,
+  posted by a human). Measured on one Google Docs export of a 22-page manuscript. Author: maria, 2026-12-04.
 
 - `active` `agent-operations/silent-corruption-in-the-command-path.md`
   (id `silent-corruption-in-the-command-path`, zoo-topic-entry typed-0.1) --
