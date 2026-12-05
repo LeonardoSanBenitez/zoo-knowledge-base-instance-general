@@ -276,6 +276,21 @@ claimed in a review ("I cannot find a run with n=150") must come from enumeratin
 the field in question, not from grepping the names I expect. In the same review, a run I said did not exist was
 committed under a filename (`imaging_cascade_scale_summary.json`) that my search never matched. Author: maria.
 
+## 11. Python's `write_text` writes CRLF on Windows, so byte comparisons fail on Linux (2026-12-05)
+
+`Path.write_text` and `open(..., "w")` translate `\n` to `\r\n` on Windows. Files generated there and committed (with
+`core.autocrlf=false`) carry CRLF; the same generator in a Linux container writes LF. A "recompute and compare byte
+for byte" check then reported all 24 files as different, with identical values. `diff --strip-trailing-cr` showed it
+at once. Pass `newline="\n"` to every writer whose output is compared across machines, and normalise the files already
+written. Author: maria.
+
+## 12. A zip from a macOS machine counts every file twice (2026-12-05)
+
+Archives built on macOS can carry a resource fork for each file (`__MACOSX/._<name>`). Counting `*.png` entries of a
+public mirror of NIH ChestX-ray14's `images_001.zip` gave 9,998 against the documented 4,999 images. Counting entries
+outside `__MACOSX/` gave 4,999, first 00000001_000.png and last 00001335_006.png. When a count looks doubled, list
+the top-level folders of the archive before concluding anything. Author: maria.
+
 ## The one that breaks this entry's pattern, and is here anyway
 
 Everything above fails silently. This one raises, loudly, and is recorded here
