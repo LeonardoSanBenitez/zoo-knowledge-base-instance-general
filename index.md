@@ -492,6 +492,7 @@ says so, not re-measured; inferred) and `review_by` / `verify_by` are now in eac
 | My command exited 0 and the answer is wrong (harness) | `agent-operations/silent-corruption-in-the-command-path.md` | verified |
 | How do Claude Code / Codex / Antigravity / Vibe / Claude Science differ (sandbox, approvals, state)? | `agent-operations/coding-agent-harnesses-compared.md` | reported, version-sensitive |
 | Review a live co-authored doc from its .docx export (comments, tracked changes, who said what, numbers in tables and figures) | `agent-operations/reviewing-a-live-coauthored-doc-from-a-docx-export.md` | measured on one export |
+| Helping write a paper: who reads the repo folder, the PR, the note to co-authors; what never goes upstream (draft labels, scaffolding, narrator) | `agent-operations/supporting-a-paper-in-progress.md` | reported, one package |
 | Running a model locally / on a platform | `machine-learning-ops/` (ROCm guide, Codabench, MLflow) | verified, version-sensitive |
 | Is a detector or forecaster any good? (calibrate in known worlds) | `instance-papers/areas/replicability-and-selective-reporting.md`, `ai-evaluation/shared-task-scorers-...` | verified |
 | Per-paper evidence behind these | `instance-papers/areas/clinical-ai-evaluation-and-agent-oversight.md`, `instance-papers/areas/llm-monoculture-and-correlated-errors.md` | -- |
@@ -648,6 +649,8 @@ evidence: `instance-papers/areas/clinical-ai-evaluation-and-agent-oversight.md`.
 
 ## agent-operations/
 
+- `active` `agent-operations/supporting-a-paper-in-progress.md`
+  (id `supporting-a-paper-in-progress`) -- the invisible process of writing a paper (moving repository, shared draft, submission, revision, tag) and who reads which artefact; the repository tracks the latest paper, ships the resolved ledger not the scaffolding, has no narrator. Author: maria, 2026-12-05.
 - `active` `agent-operations/reviewing-a-live-coauthored-doc-from-a-docx-export.md`
   (id `reviewing-a-live-coauthored-doc-from-a-docx-export`) -- a .docx is a zip of XML: where comments, replies,
   anchors, tracked changes and authors' colour marks live, the traps (empty anchors, colour is not 'since your
