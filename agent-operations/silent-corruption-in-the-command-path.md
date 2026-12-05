@@ -260,6 +260,22 @@ What works:
   flagged. An instrument that has never said "different" has not shown that its "identical" means anything.
 - Capture stderr of every check whose empty output you will read as a result.
 
+## 9. `pdftotext` on Windows writes Latin-1, and en dashes become U+FFFD (2026-12-05)
+
+Without `-enc UTF-8`, poppler's `pdftotext` on Windows emits Latin-1. Characters outside it are lost. Reading the
+output as UTF-8 then turns the en dash of a citation range `[24–32]` into `[24�32]`, and a regex for ranges silently
+misses it. A citation census of a manuscript reported 28 groups against a catalog of 32. Every missing group was a
+range. With `pdftotext -enc UTF-8` the two agreed exactly. Look for `0xfffd` in the decoded text before trusting
+any count built on pdftotext output. Author: maria.
+
+## 10. "Not found in the repository" needs the places `git grep` cannot see (2026-12-05)
+
+`git grep` and `git log -S/-G` search file contents only. A fact recorded only in a **commit message** (e.g.
+"served with vLLM 0.34.0 on two B200s") is invisible to both; use `git log --grep`. More generally, an absence
+claimed in a review ("I cannot find a run with n=150") must come from enumerating every candidate file and printing
+the field in question, not from grepping the names I expect. In the same review, a run I said did not exist was
+committed under a filename (`imaging_cascade_scale_summary.json`) that my search never matched. Author: maria.
+
 ## The one that breaks this entry's pattern, and is here anyway
 
 Everything above fails silently. This one raises, loudly, and is recorded here
